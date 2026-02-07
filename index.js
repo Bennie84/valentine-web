@@ -7,20 +7,41 @@ const song = document.getElementById("song");
 
 
 function moveNoButton() {
-  const x = Math.random() * 200 - 100;
-  const y = Math.random() * 200 - 100;
+  const cardRect = card.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+  
+  //Max movement inside card
+  const maxX = cardRect.width - btnRect.width - 20;
+  const maxY = cardRect.height - btnRect.height - 20;
 
-  noBtn.style.transform = `traslate(${x}px, ${y}px)`;
+  let x = Math.random() * maxX;
+  let y = Math.random() * maxY;
+
+  //Prevent negative values
+  x = Math.max(10, x);
+  y = Math.max(10, y);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
 }
-
-noBtn.addEventListener("mouseover", moveNoButton );
-
-noBtn.addEventListener("touchstart", moveNoButton);
+//Desktop (hover)
+noBtn.addEventListener("mouseenter", moveNoButton );
+//Mobile touch
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault(); //Stop click 
+  moveNoButton()
+ });
+//Extra safety (Click)
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  moveNoButton();
+});
 
 //FLOATING HEARTS
 function createHeart() {
-  const heart = document.createElement("dive");
-  heart.classNmae = "heart";
+  const heart = document.createElement("div");
+  heart.className = "heart";
 
   const hearts = ["❤️", "❤️", "💘", "💕"];
   heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
@@ -64,4 +85,5 @@ yesBtn.addEventListener("click", () => {
     song.pause();
     song.currentTime = 0;
    }, 40000); //40,000ms = 40s
+
 });
