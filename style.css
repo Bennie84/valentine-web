@@ -79,6 +79,7 @@ button{
 .heart{
   position: fixed;
   bottom: -20px;
+  top: 30px;
   font-size: 24px;
   animation: floatUp 6s linear forwards;
   pointer-events: none;
@@ -97,4 +98,5 @@ button{
     transform: translateY(0) scale(1.5);
     opacity: 0;
   }
+
 }
